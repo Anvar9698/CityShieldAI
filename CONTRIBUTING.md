@@ -1,6 +1,6 @@
 # Contributing to CityShieldAI
 
-Thank you for your interest in contributing. CityShieldAI is an early-stage project, and contributions that clarify the design or establish the application foundation are welcome.
+Thank you for your interest in contributing. CityShieldAI is an early-stage project with a React + Vite + TypeScript frontend prototype; contributions to the frontend, project documentation, and planned backend are welcome.
 
 ## Before you start
 
@@ -10,7 +10,15 @@ Thank you for your interest in contributing. CityShieldAI is an early-stage proj
 
 ## Development setup
 
-The repository does not yet include application source code or dependency manifests, so a local application development setup is not available. Once the frontend and backend are added, their specific installation and test commands will be documented in the README and in the relevant project directories.
+To install and run the frontend locally:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Run `npm run build` in `frontend/` to verify the production build. The frontend uses labeled sample data by default; the FastAPI backend and automated test suite have not been added yet.
 
 ## Pull requests
 

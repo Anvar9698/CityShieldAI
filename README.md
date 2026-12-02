@@ -8,11 +8,11 @@
 
 > AI-powered climate-aware navigation platform that helps users compare the fastest and safer routes during extreme weather conditions.
 
-> **Project status:** This repository is currently a documentation and project scaffold. Application source code, dependency manifests, and runnable commands have not been added yet. The architecture and capabilities below describe the project direction, not a deployed or implemented product.
+> **Project status:** The React + Vite + TypeScript frontend prototype is included and runnable in `frontend/`. It uses clearly labeled illustrative routes and sample risk layers by default. A FastAPI backend is not included yet.
 
 ## Project Overview
 
-CityShieldAI is a planned climate-aware navigation platform for comparing routes with both travel time and severe-weather exposure in mind. The project is intended to make useful hazard context easier to understand before a journey.
+CityShieldAI is a climate-aware navigation prototype for comparing routes with both travel time and severe-weather exposure in mind. Its frontend presents a Kuala Lumpur walking-map experience with route alternatives and contextual map layers.
 
 ## Problem Statement
 
@@ -20,47 +20,42 @@ Conventional navigation prioritizes speed and distance. During extreme weather, 
 
 ## Solution
 
-CityShieldAI aims to combine map-based route options with weather context and transparent, risk-aware scoring. The intended experience lets people compare estimated travel time and relevant hazards before choosing a route.
+The current frontend combines a Leaflet map with OpenStreetMap tiles, selectable trip locations, route comparison cards, and toggleable illustrative hazard layers. It defaults to visible demo data; a configurable API adapter is ready to call a compatible route-comparison backend when one is available.
 
 ## Features
 
-Planned capabilities:
+Implemented in the frontend prototype:
 
-- Compare alternative routes by estimated travel time and climate-related risk.
-- View route options and contextual information on an interactive map.
-- Highlight weather conditions that may affect a journey.
-- Explain the factors contributing to a route's safety assessment.
+- Set an origin and destination by selecting points on the map.
+- Compare Fastest Route and Safer Route cards, including distance, duration, and sample risk factors.
+- Toggle flood-zone, shade-area, and shelter map layers.
+- View a route explanation and clear notices distinguishing sample data from verified data.
 
-These are project goals; the application is not yet present in this repository.
+Demo routes, scores, and risk layers are illustrative and are not for emergency navigation.
 
 ## Tech Stack
 
-Target technologies for the project:
+Technologies present in the repository:
 
-- **Frontend:** React and TypeScript
-- **Backend:** Python and FastAPI
-- **Mapping:** OpenStreetMap data and mapping tools
-- **Routing and risk analysis:** To be selected and implemented
-- **Weather data provider:** To be selected and implemented
+- **Frontend:** React, TypeScript, Vite
+- **Mapping:** Leaflet, React Leaflet, OpenStreetMap tiles
+- **Map overlays:** Bundled illustrative GeoJSON data
 
-No framework dependencies or external service providers are configured in the current repository.
+**Planned integration:** A FastAPI route-comparison API. No backend implementation or live weather-data provider is included yet.
 
 ## System Architecture
 
-The following is a conceptual target architecture, not a diagram of currently implemented services:
+The frontend is implemented. The API service shown is an optional planned integration; without `VITE_API_BASE_URL`, the app uses its clearly labeled local demo comparison.
 
 ```mermaid
 flowchart LR
     U[Traveler] --> W[React + TypeScript web app]
-    W --> API[FastAPI service]
-    API --> ROUTE[Routing and route alternatives]
-    API --> WEATHER[Weather and hazard data]
-    API --> SCORE[Climate-aware route scoring]
-    MAP[OpenStreetMap data] --> W
-    ROUTE --> API
-    WEATHER --> API
-    SCORE --> API
-    API --> W
+    W -->|optional VITE_API_BASE_URL| API[FastAPI route comparison API]
+    MAP[OpenStreetMap tiles] --> W
+    DEMO[Bundled sample GeoJSON layers] --> W
+    API -. planned .-> ROUTE[Route and risk calculations]
+    API -. planned .-> WEATHER[Weather and hazard data]
+    API -. planned .-> SCORE[Route scoring and explanation]
 ```
 
 ## Screenshots
@@ -78,19 +73,29 @@ git clone https://github.com/Anvar9698/CityShieldAI.git
 cd CityShieldAI
 ```
 
-There are currently no frontend or backend manifests, so there is not yet a truthful `npm install`, Python environment setup, or application start command to provide. Add setup instructions here when the corresponding code and dependency files are checked in.
+The frontend is in the `frontend/` directory:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite (typically `http://localhost:5173`). To build and preview the production bundle, run `npm run build` and `npm run preview` from `frontend/`.
+
+The app uses local illustrative demo data by default. To connect a compatible backend, create `frontend/.env` from `frontend/.env.example` and set `VITE_API_BASE_URL` to the API origin. The frontend calls `POST /api/v1/routes/compare`; a backend is not included in this repository yet.
 
 ## Usage
 
-The application cannot currently be launched from this repository. Once implemented, document how to start the frontend and API, configure any required environment variables, and compare routes in the interface.
+Choose origin and destination by clicking **Pick** and then selecting points on the map. Compare the Fastest Route and Safer Route cards, select a route to emphasize it on the map, and toggle Flood zones, Shade areas, or Nearby shelters in the layer controls. With no API configured, the displayed routes, scores, and layers are illustrative sample data.
 
 ## Future Enhancements
 
-- Implement the React and TypeScript map experience.
-- Add a FastAPI service for route options and risk analysis.
+- Add and document a FastAPI service for route options and risk analysis.
 - Select and integrate routing and weather data providers.
 - Define transparent, testable route-scoring criteria.
 - Add accessibility, mobile-responsive design, and automated tests.
+- Replace illustrative GeoJSON with verified datasets and refresh workflows.
 - Publish screenshots and a live demo after those features are available.
 
 ## Project Structure
@@ -102,6 +107,29 @@ Files currently included:
 ├── .gitattributes
 ├── .gitignore
 ├── CONTRIBUTING.md
+├── frontend/
+│   ├── .env.example
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── src/
+│       ├── App.tsx
+│       ├── main.tsx
+│       ├── styles.css
+│       ├── vite-env.d.ts
+│       ├── api/
+│       │   └── routes.ts
+│       ├── components/
+│       │   ├── CityMap.tsx
+│       │   ├── DataNotice.tsx
+│       │   ├── LayerControls.tsx
+│       │   └── RouteCard.tsx
+│       ├── data/
+│       │   └── demoData.ts
+│       └── types/
+│           └── index.ts
 ├── LICENSE
 ├── README.md
 └── docs/
@@ -109,7 +137,7 @@ Files currently included:
         └── cityshield-dashboard.png
 ```
 
-Frontend and backend source directories will be documented here when they are added; none are present yet.
+The frontend source is under `frontend/src/`; a backend directory has not been added yet.
 
 ## License
 
