@@ -65,15 +65,9 @@ flowchart LR
 
 ## Screenshots
 
-No application screenshots are available yet. Add genuine screenshots here when the interface has been implemented. Suggested assets:
+### CityShieldAI dashboard
 
-```text
-docs/screenshots/
-  route-comparison.png
-  map-risk-overlay.png
-```
-
-These are example filenames only; no screenshots are included or implied.
+![CityShieldAI dashboard showing a weather-aware route comparison and map layers in Kuala Lumpur](docs/screenshots/cityshield-dashboard.png)
 
 ## Installation
 
@@ -109,7 +103,10 @@ Files currently included:
 ├── .gitignore
 ├── CONTRIBUTING.md
 ├── LICENSE
-└── README.md
+├── README.md
+└── docs/
+    └── screenshots/
+        └── cityshield-dashboard.png
 ```
 
 Frontend and backend source directories will be documented here when they are added; none are present yet.
